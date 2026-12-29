@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculadora de idade exata em anos, meses e dias, com contagem regressiva para o próximo aniversário." />
+    <title>Calculadora de Idade</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="card" aria-labelledby="app-title">
+        <header class="card-header">
+            <span class="badge">Calculadora</span>
+            <h1 id="app-title">Calculadora de Idade</h1>
+            <p class="subtitle">Descubra sua idade exata em anos, meses e dias.</p>
+        </header>
+
+        <form id="ageForm" class="form" novalidate>
+            <div class="field">
+                <label for="inputDob">Data de Nascimento</label>
+                <input id="inputDob" name="dob" type="date" value="2000-01-01" required />
+            </div>
+
+            <div class="field">
+                <div class="label-row">
+                    <label for="cdate">Data de Referência</label>
+                    <button type="button" id="todayBtn" class="link-btn">Usar hoje</button>
+                </div>
+                <input id="cdate" name="currentDate" type="date" required />
+            </div>
+
+            <p id="errorMessage" class="error-message" role="alert" hidden></p>
+
+            <div class="actions">
+                <button type="submit" class="btn-primary">Calcular Idade</button>
+                <button type="button" id="resetBtn" class="btn-secondary">Limpar</button>
+            </div>
+        </form>
+
+        <section id="currentAge" class="result" aria-live="polite" hidden>
+            <div id="birthdayBanner" class="birthday-banner" hidden></div>
+
+            <div class="age-grid" aria-label="Idade calculada">
+                <div class="age-box">
+                    <span id="yearsValue" class="age-number">0</span>
+                    <span id="yearsLabel" class="age-label">anos</span>
+                </div>
+                <div class="age-box">
+                    <span id="monthsValue" class="age-number">0</span>
+                    <span id="monthsLabel" class="age-label">meses</span>
+                </div>
+                <div class="age-box">
+                    <span id="daysValue" class="age-number">0</span>
+                    <span id="daysLabel" class="age-label">dias</span>
+                </div>
+            </div>
+
+            <dl class="details">
+                <div class="detail-item">
+                    <dt>Dia da semana do nascimento</dt>
+                    <dd id="birthWeekday">—</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>Total vivido</dt>
+                    <dd id="totalLived">—</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>Próximo aniversário</dt>
+                    <dd id="nextBirthday">—</dd>
+                </div>
+            </dl>
+        </section>
+    </main>
+</body>
+
+</html>
